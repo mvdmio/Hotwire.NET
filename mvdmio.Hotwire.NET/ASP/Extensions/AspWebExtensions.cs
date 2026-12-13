@@ -1,10 +1,8 @@
 ﻿using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.DataProtection;
-using Microsoft.AspNetCore.Razor.TagHelpers;
 using Microsoft.Extensions.DependencyInjection;
 using mvdmio.Hotwire.NET.ASP.Broadcasting;
 using mvdmio.Hotwire.NET.ASP.Broadcasting.Interfaces;
-using mvdmio.Hotwire.NET.ASP.Broadcasting.TagHelpers;
 using mvdmio.Hotwire.NET.ASP.ViewRendering;
 
 namespace mvdmio.Hotwire.NET.ASP.Extensions;
@@ -29,8 +27,6 @@ public static class AspWebExtensions
       services.AddSingleton<IChannelEncryption, DataProtectionChannelEncryption>(); // Plain AddSingleton so an app registration made afterwards wins.
 
       services.AddScoped<IViewRenderService, ViewRenderService>();
-
-      services.AddTransient<ITagHelperComponent, TurboBroadcastChannelTagHelper>();
    }
    
    /// <summary>

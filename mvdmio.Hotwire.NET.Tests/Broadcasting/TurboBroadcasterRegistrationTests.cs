@@ -1,5 +1,6 @@
 using FluentAssertions;
 using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.Razor.TagHelpers;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using mvdmio.Hotwire.NET.ASP.Broadcasting;
@@ -31,6 +32,14 @@ public sealed class TurboBroadcasterRegistrationTests
       scope.ServiceProvider.GetRequiredService<ITurboBroadcaster>().Should().BeOfType<RecordingTurboBroadcaster>();
       scope.ServiceProvider.GetRequiredService<TurboStreamsWebsocketMiddleware>().Should().NotBeNull();
       scope.ServiceProvider.GetRequiredService<InMemoryTurboBroadcaster>().Should().BeSameAs(provider.GetRequiredService<InMemoryTurboBroadcaster>());
+   }
+
+   [Fact]
+   public void AddTurboStreamsBroadcasting_ShouldNotRegisterTagHelperComponents()
+   {
+      using var provider = CreateServices().BuildServiceProvider();
+
+      provider.GetServices<ITagHelperComponent>().Should().BeEmpty();
    }
 
    private static ServiceCollection CreateServices()
