@@ -79,6 +79,7 @@ dotnet build .\mvdmio.Hotwire.NET.Tests\mvdmio.Hotwire.NET.Tests.csproj
 
 Notes:
 Building the solution also builds both example apps.
+Building the tests also builds the Razor Pages example app.
 Example app builds trigger Tailwind work through `mvdmio.Tailwind.NET`.
 Building the library creates a `.nupkg` in `mvdmio.Hotwire.NET/bin/...`.
 
