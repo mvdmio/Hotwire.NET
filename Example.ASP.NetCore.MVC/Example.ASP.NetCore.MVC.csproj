@@ -12,7 +12,12 @@
     </PropertyGroup>
     
     <ItemGroup>
-        <PackageReference Include="mvdmio.Hotwire.NET" Version="1.3.2" />
         <PackageReference Include="mvdmio.Tailwind.NET" Version="1.5.4" />
     </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\mvdmio.Hotwire.NET\mvdmio.Hotwire.NET.csproj" />
+    </ItemGroup>
+
+    <Import Project="..\Example.Hotwire.targets" />
 </Project>

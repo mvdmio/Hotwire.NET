@@ -27,4 +27,9 @@
       <ProjectReference Include="..\mvdmio.Hotwire.NET\mvdmio.Hotwire.NET.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <None Include="..\mvdmio.Hotwire.NET\node_modules\@hotwired\turbo\dist\turbo.es2017-esm.js" Link="Packaging\turbo.js" CopyToOutputDirectory="PreserveNewest" />
+      <None Include="..\mvdmio.Hotwire.NET\package-lock.json" Link="Packaging\package-lock.json" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+
 </Project>
