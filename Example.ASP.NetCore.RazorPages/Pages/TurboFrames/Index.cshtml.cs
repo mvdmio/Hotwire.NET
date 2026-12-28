@@ -13,6 +13,11 @@ public class Index : PageModel
       return Page();
    }
 
+   public IActionResult OnGetContent()
+   {
+      return Partial("_Content");
+   }
+
    public async Task<IActionResult> OnPost()
    {
       if (Request.IsTurboRequest())
