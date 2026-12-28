@@ -1,0 +1,13 @@
+<Project>
+   <PropertyGroup>
+      <HotwireVendorDirectory>$(MSBuildThisFileDirectory)mvdmio.Hotwire.NET\node_modules\@hotwired\</HotwireVendorDirectory>
+      <HotwireScriptDirectory>$(MSBuildProjectDirectory)\wwwroot\js\lib\</HotwireScriptDirectory>
+   </PropertyGroup>
+
+   <!-- A project reference does not run the package's own build files, so the examples copy the scripts the package ships.
+        The copies stay out of git: a committed one keeps an old Turbo when the library moves on. -->
+   <Target Name="CopyHotwireScriptsToExample" BeforeTargets="CoreCompile">
+      <Copy SourceFiles="$(HotwireVendorDirectory)turbo\dist\turbo.es2017-esm.js" DestinationFiles="$(HotwireScriptDirectory)turbo.js" SkipUnchangedFiles="true" />
+      <Copy SourceFiles="$(HotwireVendorDirectory)stimulus\dist\stimulus.js" DestinationFiles="$(HotwireScriptDirectory)stimulus.js" SkipUnchangedFiles="true" />
+   </Target>
+</Project>

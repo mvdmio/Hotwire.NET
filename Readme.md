@@ -13,6 +13,19 @@ After installation the NuGet package will automatically add the Turbo and Stimul
 Version 2.x targets `net10.0` and `net11.0` and requires the .NET 10 SDK or newer.
 Projects on `net8.0` or `net9.0` should stay on version 1.10.0.
 
+### Included Turbo and Stimulus versions
+
+Version 2.1.0 includes Turbo 8.0.23 and Stimulus 3.2.2.
+
+Turbo 8.0.21 and newer cancel a Turbo Frame request that is still loading when its frame leaves the page.
+Earlier versions of this package include an older Turbo, in which such a late response can put back a session cookie
+after the user signed out ([GHSA-qppm-g56g-fpvp](https://github.com/advisories/GHSA-qppm-g56g-fpvp)).
+This affects apps that keep the session in a cookie, which ASP.NET Core cookie authentication does by default.
+
+Turbo 8.0.21 also removed two things it had deprecated. Replace them when you upgrade:
+- `Turbo.clearCache()` is now `Turbo.cache.clear()`.
+- `data-turbo-cache="false"` is now `data-turbo-temporary`.
+
 ### Install the NuGet package
 
 ```

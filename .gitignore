@@ -13,3 +13,5 @@
 
 **/*.dbmdl
 **/*.jfm
+
+Example.*/wwwroot/js/lib/

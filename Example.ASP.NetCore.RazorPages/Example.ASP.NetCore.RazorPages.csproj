@@ -22,4 +22,6 @@
       <ProjectReference Include="..\mvdmio.Hotwire.NET\mvdmio.Hotwire.NET.csproj" />
     </ItemGroup>
 
+    <Import Project="..\Example.Hotwire.targets" />
+
 </Project>
