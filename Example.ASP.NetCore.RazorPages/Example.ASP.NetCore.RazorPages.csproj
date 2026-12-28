@@ -8,6 +8,9 @@
 
     <PropertyGroup>
         <TailwindOutputFile>wwwroot/css/tailwind.output.css</TailwindOutputFile>
+        <!-- The Tailwind package looks for its config as Tailwind.config.js, with a capital T. On a case-sensitive
+             file system it never finds ours and would copy its default over it. -->
+        <TailwindCopyDefaultFiles>false</TailwindCopyDefaultFiles>
     </PropertyGroup>
     
     <ItemGroup>
